@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 
 # usage: %d %d <day> <part> [-d, debug] [-s, use sample input]
 day = f"{int(sys.argv[1]):02d}"
@@ -20,5 +21,8 @@ if resp != 0:
 
 print("running", ipt, "(sample)" if issample else "(actual)")
 print("-"*3 + " starting " + "-"*3)
+startTime = time.perf_counter()
 resp = os.system(f"{builtfp} < input/{ipt}.dat")
+endTime = time.perf_counter()
 print("-"*3 + f" finished with code {resp} " + "-"*3)
+print("finished in", endTime - startTime, "s")
